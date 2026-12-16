@@ -62,7 +62,18 @@ No successful read/edit/write file operations in this session branch.
 
 ![existing session command still works](07-session-files/session-command.png)
 
-## 5. 已知边界
+## 5. 类型检查与仓库检查
+
+- 单独对扩展执行类型检查：
+
+  ```powershell
+  .\node_modules\.bin\tsc.cmd --ignoreConfig --noEmit --strict --skipLibCheck --target ES2022 --module NodeNext --moduleResolution NodeNext --types node .pi\extensions\session-files.ts
+  ```
+
+  退出码 0。
+- 在仓库根目录执行 `npm run check`：Biome 检查了 2582 个文件且未改动文件，`check:pinned-deps`、`check:runtime-deps`、`check:ts-imports`、`check:entry-graphs`、`check:install-lock:coding-agent` 均通过；随后根 `tsc --noEmit` 在未修改的基线测试文件中报出多处错误，例如 `packages/ai/test/abort.test.ts` 对已不在生成模型目录中的模型 ID（如 `gpt-5-mini`）做类型断言，以及若干同类的旧模型 ID 断言，退出码为 1。这些文件不在本分支改动范围内，因此本次没有修改它们。
+
+## 6. 已知边界
 
 - 只统计当前会话分支中直接成功的 `read`、`edit`、`write` 调用；
 - 不统计 `bash`、`grep`、`find`、`ls` 等其他工具，也不统计 `codemode` 等工具内部的嵌套操作；
