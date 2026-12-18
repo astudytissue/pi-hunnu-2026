@@ -209,7 +209,7 @@ MIT
 ## 小组交付：`/session-files` 扩展（第 6 组）
 
 - 课程版基线提交：`c3cc91632d0a1950fb122605b190233f2aa0006e`
-- 小组交付版本：`babee3bd6e1fb683a14cdc15e57f485a2975af34`（PR #1 合入 `main` 后的提交）
+- 固定交付版本：tag `v1-session-files`（功能合入提交 `babee3bd6e1fb683a14cdc15e57f485a2975af34`，PR #1 合入 `main` 后的提交；交付 tag 指向包含本说明的提交）
 - 需求 Issue：<https://github.com/astudytissue/pi-hunnu-2026/issues/2>
 - 需求文档：`practice/06-session-files-requirements.md`
 
