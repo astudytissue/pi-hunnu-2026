@@ -204,3 +204,73 @@ MIT
   <br /><br />
   <a href="https://exe.dev"><img src="packages/coding-agent/docs/images/exy.png" alt="Exy mascot" width="48" /><br />exe.dev</a>
 </p>
+
+
+## 小组交付：`/session-files` 扩展（第 6 组）
+
+- 课程版基线提交：`c3cc91632d0a1950fb122605b190233f2aa0006e`
+- 小组交付版本：`babee3bd6e1fb683a14cdc15e57f485a2975af34`（PR #1 合入 `main` 后的提交）
+- 需求 Issue：<https://github.com/astudytissue/pi-hunnu-2026/issues/2>
+- 需求文档：`practice/06-session-files-requirements.md`
+
+### 所需环境
+
+- Node.js >= 22.19（本组验证环境为 Node 24.x、Windows / macOS）
+- npm、Git
+
+### 安装与构建
+
+```powershell
+git clone https://github.com/astudytissue/pi-hunnu-2026.git
+cd pi-hunnu-2026
+git checkout babee3bd6e1fb683a14cdc15e57f485a2975af34
+npm install --ignore-scripts
+npm run build          # 每次重新构建可用 npm run build:offline（复用已有模型目录数据）
+```
+
+### 启动
+
+在仓库根目录运行：
+
+```powershell
+node .\packages\coding-agent\dist\cli.js --tui-mode regular
+```
+
+（也可用 `node ./packages/coding-agent/dist/cli.js --tui-mode regular` 或 `node ./packages/coding-agent/dist/bundle/cli.js --tui-mode regular`。首次启动需按提示 `/login` 或 `/model` 配置可用模型。）
+
+### 扩展加载方式
+
+项目级扩展位于 `.pi/extensions/session-files.ts`，会自动发现。首次在仓库目录启动时若提示 **Trust project**，选择信任后项目级扩展才会加载。启动信息 `[Extensions]` 中应出现 `session-files.ts`。
+
+### 示例输入与预期结果
+
+1. 启动 Pi 后输入 `/new` 开始新会话；
+2. 在仓库根目录准备示例文件：`Set-Content -Path .\demo.txt -Value "old value"`；
+3. 在 Pi 中输入：
+
+   ```text
+   请先用 read 工具读取当前目录的 demo.txt，再用 edit 工具把 old 改成 new。只修改这个文件，完成后回复完成。
+   ```
+
+4. 等 `read`、`edit` 都成功执行后，输入：
+
+   ```text
+   /session-files
+   ```
+
+   预期输出：
+
+   ```text
+   Files touched in this session branch (1):
+   demo.txt — read×1, edit×1
+   ```
+
+5. 边界情况：在没有任何工具调用的新会话（`/new` 后直接 `/session-files`）预期输出：
+
+   ```text
+   No successful read/edit/write file operations in this session branch.
+   ```
+
+   对不存在的文件发起失败的 `read`/`edit` 也不会被计入清单。
+
+详见 `practice/07-session-files-verification.md` 的验证记录。
