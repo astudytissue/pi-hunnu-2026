@@ -223,7 +223,7 @@ MIT
 ```powershell
 git clone https://github.com/astudytissue/pi-hunnu-2026.git
 cd pi-hunnu-2026
-git checkout babee3bd6e1fb683a14cdc15e57f485a2975af34
+git checkout v1-session-files
 npm install --ignore-scripts
 npm run build          # 每次重新构建可用 npm run build:offline（复用已有模型目录数据）
 ```
